@@ -7,7 +7,8 @@ import matplotlib.colors as colors
 def extract_policy(grid, utilities, actions, probability_function):
     # π* = argmax_a Σ P(s'|s,a) * U(s')
     optimal_policy = {}
-    for state in utilities.keys():
+    states = utilities.keys()
+    for state in states:
         best_action = None
         best_utility = float('-inf')
         for action in actions:
@@ -23,8 +24,6 @@ def extract_policy(grid, utilities, actions, probability_function):
     return optimal_policy
 
 def visualize_policy(grid, policy):
-    from matplotlib.patches import Rectangle
-    
     plt.figure(figsize=(10, 10))
     grid_size = grid.get_size()
     

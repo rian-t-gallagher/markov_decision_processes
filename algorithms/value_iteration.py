@@ -5,11 +5,24 @@ This module implements the Value Iteration algorithm for solving Markov Decision
 from wumpus_world_grids import reverse
 
 class ValueIteration:
-    def __init__(self, grid, actions, discount, epsilon):
+    def __init__(self, grid, actions, discount):
         self.grid = grid
         self.actions = actions
         self.discount = discount
-        self.epsilon = epsilon
+
+    def initialize_utilities(self, grid):
+        utilities = {}
+        states = grid.get_all_states()
+        for state in states:
+            utilities[state] = 0.0
+        return utilities
+
+    def compute_rewards(self, grid):
+        rewards = {}
+        states = grid.get_all_states()
+        for state in states:
+            rewards[state] = grid.get_reward(*state)
+        return rewards
 
     def probability(self, grid, state, action, next_state, action_to_get_to_next_state):
         INTENDED_ACTION_PROB = 0.7
@@ -37,22 +50,17 @@ class ValueIteration:
             max_utility = max(max_utility, expected_utility)
         return max_utility
 
-    def value_iteration(self, grid, actions, discount, epsilon, time_horizon):
-        states = grid.get_all_states()
-        reward = {state: grid.get_reward(*state) for state in states}
-        utilities = {state: 0 for state in states}
+    def value_iteration(self, time_horizon):
+        states = self.grid.get_all_states()
+        reward = self.compute_rewards(self.grid)
+        utilities = self.initialize_utilities(self.grid)
         new_utilities = utilities.copy()
         for t in range(time_horizon):
             utilities = new_utilities.copy()
-            delta = 0.0
             for state in states:
-                if grid.is_wumpus(state):
+                if self.grid.is_wumpus(state):
                     new_utilities[state] = reward[state]
                     continue
-                max_utility = self.bellman_update(grid, actions, state, utilities)
-                new_utilities[state] = reward[state] + discount * max_utility
-            if abs(new_utilities[state] - utilities[state]) > delta:
-                delta = abs(new_utilities[state] - utilities[state])
-            # if delta < epsilon * (1 - discount) / discount:
-            #     break
-        return utilities
+                max_utility = self.bellman_update(self.grid, self.actions, state, utilities)
+                new_utilities[state] = reward[state] + self.discount * max_utility
+        return new_utilities
