@@ -1,5 +1,6 @@
 import algorithms.value_iteration as vi
 import wumpus_world_grids as wwg
+import policy_utils as pu
 
 # Test Grid 1
 print("=== GRID 1 RESULTS ===")
@@ -18,8 +19,9 @@ utilities1 = value_iteration_agent1.value_iteration(
     time_horizon=100
 )
 
-for state, utility in utilities1.items():
-    print(f"State: {state}, Utility: {utility}")
+policy1 = pu.extract_policy(wwg.wumpus_world_grid1, utilities1, wwg.actions, value_iteration_agent1.probability)
+pu.visualize_utilities(wwg.wumpus_world_grid1, utilities1)
+pu.visualize_policy(wwg.wumpus_world_grid1, policy1)
 
 print("\n=== GRID 2 RESULTS ===")
 # Test Grid 2
@@ -38,5 +40,6 @@ utilities2 = value_iteration_agent2.value_iteration(
     time_horizon=100
 )
 
-for state, utility in utilities2.items():
-    print(f"State: {state}, Utility: {utility}")
+policy2 = pu.extract_policy(wwg.wumpus_world_grid2, utilities2, wwg.actions, value_iteration_agent2.probability)
+pu.visualize_utilities(wwg.wumpus_world_grid2, utilities2)
+pu.visualize_policy(wwg.wumpus_world_grid2, policy2)

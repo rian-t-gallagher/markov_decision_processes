@@ -1,13 +1,6 @@
 # The grid representations are mirrored to the actual Wumpus World layout for easier indexing
 
-actions = {
-    'reverse': 0.15, 
-    '^': 0.7,
-    'v': 0.7,
-    '<': 0.7,
-    '>': 0.7,
-    'stall': 0.15
-    }
+actions = ['^', 'v', '<', '>']
 
 reverse = {
     '>': '<',
@@ -16,32 +9,40 @@ reverse = {
     'v': '^'
 }
 
+# grid1 = [
+#     ['entry', ' ', ' ', ' ', ' ', ' '],
+#     [' ', ' ', ' ',' ', 'S', ' '],
+#     [' ', ' ', ' ', 'S', 'W', 'S'],
+#     [' ', ' ', ' ', ' ', 'S', ' '],
+#     [' ', ' ', ' ', ' ', 1800, ' '],
+#     [' ', ' ', ' ', ' ', ' ', ' '],
+# ]
+
 grid1 = [
-    ['entry', ' ', ' ', ' ', ' ', ' '],
-    [' ', ' ', ' ',' ', 'S', ' '],
+    [' ', ' ', ' ', ' ', ' ', ' '],
+    [' ', ' ', ' ',' ', 1800, ' '],
+    [' ', ' ', ' ', '', 'S', ' '],
     [' ', ' ', ' ', 'S', 'W', 'S'],
     [' ', ' ', ' ', ' ', 'S', ' '],
-    [' ', ' ', ' ', ' ', 1800, ' '],
-    [' ', ' ', ' ', ' ', ' ', ' '],
+    ['entry', ' ', ' ', ' ', ' ', ' '],
 ]
+
+# grid2 = [
+#     ['entry', ' ', ' ', ' ', ' ', ' '],
+#     [' ', ' ', ' ', ' ', 'S', -20],
+#     [20, ' ', ' ', 'S', 'W', 'S'],
+#     [-5, ' ', ' ', ' ', 'S', ' '],
+#     [' ', ' ', ' ', ' ', 1700, ' '],
+#     [' ', 10, ' ', ' ', ' ', ' '],
+# ]
 
 grid2 = [
-    ['entry', ' ', ' ', ' ', ' ', ' '],
-    [' ', ' ', ' ', ' ', 'S', -20],
-    [20, ' ', ' ', 'S', 'W', 'S'],
-    [-5, ' ', ' ', ' ', 'S', ' '],
-    [' ', ' ', ' ', ' ', 1700, ' '],
     [' ', 10, ' ', ' ', ' ', ' '],
-]
-
-# 6x6 test grid
-test_grid = [
+    [' ', ' ', ' ', ' ', 1700, ' '],
+    [-5, ' ', ' ', ' ', 'S', ' '],
+    [20, ' ', ' ', 'S', 'W', 'S'],
+    [' ', ' ', ' ', ' ', 'S', -20],
     ['entry', ' ', ' ', ' ', ' ', ' '],
-    [' ', ' ', ' ', ' ', ' ', ' '],
-    [' ', ' ', ' ', ' ', ' ', ' '],
-    [' ', ' ', ' ', ' ', ' ', ' '],
-    [' ', ' ', ' ', ' ', 100, ' '],
-    [' ', ' ', ' ', ' ', ' ', ' '],
 ]
 
 class Grid:
@@ -49,6 +50,9 @@ class Grid:
         self.grid = grid
         self.actions = actions
         self.reverse = reverse
+
+    def get_size(self):
+        return (len(self.grid), len(self.grid[0]))
     
     def get_state(self, x, y):
         return self.grid[x][y]
@@ -86,16 +90,15 @@ class Grid:
         for i in range(len(self.grid)):
             for j in range(len(self.grid[0])):
                 if i == x+1 and j == y:
-                    neighbors[(i, j)] = '>'
-                elif i == x-1 and j == y:
-                    neighbors[(i, j)] = '<'
-                elif i == x and j == y+1:
-                    neighbors[(i, j)] = '^'
-                elif i == x and j == y-1:
                     neighbors[(i, j)] = 'v'
+                elif i == x-1 and j == y:
+                    neighbors[(i, j)] = '^'
+                elif i == x and j == y+1:
+                    neighbors[(i, j)] = '>'
+                elif i == x and j == y-1:
+                    neighbors[(i, j)] = '<'
         neighbors[state] = 'stall'
         return neighbors
     
 wumpus_world_grid1 = Grid(grid1, actions, reverse)
 wumpus_world_grid2 = Grid(grid2, actions, reverse)
-test_grid = Grid(test_grid, actions, reverse)

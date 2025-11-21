@@ -12,25 +12,28 @@ class ValueIteration:
         self.epsilon = epsilon
 
     def probability(self, grid, state, action, next_state, action_to_get_to_next_state):
+        INTENDED_ACTION_PROB = 0.7
+        REVERSE_ACTION_PROB = 0.15
+        STALL_PROB = 0.15
         if grid.is_wumpus(state):
             return 1.0 if state == next_state else 0.0
         if state == next_state:
-            return 0.15
+            return STALL_PROB
         if action == action_to_get_to_next_state:
-            return 0.7
+            return INTENDED_ACTION_PROB
         elif action == reverse[action_to_get_to_next_state]:
-            return 0.15
+            return REVERSE_ACTION_PROB
         else:
             return 0
         
-    def bellman_update(self, grid, actions, state, discount, utilities):
+    def bellman_update(self, grid, actions, state, utilities):
         possible_next_states = grid.get_neighbor_states(state)
-        max_utility = 0
+        max_utility = float('-inf')
         for action in actions:
-            expected_utility = 0
+            expected_utility = 0.0
             for possible_state, action_to_get_to_possible_state in possible_next_states.items():
-                q = self.probability(grid, state, action, possible_state, action_to_get_to_possible_state)
-                expected_utility += q * utilities[possible_state]
+                p = self.probability(grid, state, action, possible_state, action_to_get_to_possible_state)
+                expected_utility += p * utilities[possible_state]
             max_utility = max(max_utility, expected_utility)
         return max_utility
 
@@ -46,7 +49,7 @@ class ValueIteration:
                 if grid.is_wumpus(state):
                     new_utilities[state] = reward[state]
                     continue
-                max_utility = self.bellman_update(grid, actions, state, discount, utilities)
+                max_utility = self.bellman_update(grid, actions, state, utilities)
                 new_utilities[state] = reward[state] + discount * max_utility
             if abs(new_utilities[state] - utilities[state]) > delta:
                 delta = abs(new_utilities[state] - utilities[state])
