@@ -80,5 +80,36 @@ class Grid:
         neighbors[state] = 'stall'
         return neighbors
     
+    def try_move(self, state, action):
+        x, y = state
+        rows, cols = len(self.grid), len(self.grid[0])
+        if action == '^' and x > 0:
+            return (x-1, y)
+        elif action == 'v' and x < rows - 1:
+            return (x+1, y)
+        elif action == '<' and y > 0:
+            return (x, y-1)
+        elif action == '>' and y < cols - 1:
+            return (x, y+1)
+        else:
+            return state
+    
+    def take_step(self, state, action):
+        import random
+        p = random.random()
+        if p < 0.7:
+            actual_action = action
+        elif p < 0.85:
+            actual_action = self.reverse[action]
+        else:
+            return state
+        return self.try_move(state, actual_action)
+            
+    def reset(self):
+        for i in range(len(self.grid)):
+            for j in range(len(self.grid[0])):
+                if self.grid[i][j] == 'entry':
+                    return (i, j)
+    
 wumpus_world_grid1 = Grid(grid1, actions, reverse)
 wumpus_world_grid2 = Grid(grid2, actions, reverse)
