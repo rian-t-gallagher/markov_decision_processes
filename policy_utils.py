@@ -23,7 +23,7 @@ def extract_policy(grid, utilities, actions, probability_function):
         optimal_policy[state] = best_action
     return optimal_policy
 
-def visualize_policy(grid, policy):
+def visualize_policy(grid, policy, filename=None):
     plt.figure(figsize=(10, 10))
     grid_size = grid.get_size()
     
@@ -95,9 +95,15 @@ def visualize_policy(grid, policy):
     plt.grid(True, alpha=0.3)
     plt.gca().set_aspect('equal', adjustable='box')
     plt.tight_layout()
-    plt.show()
+    
+    if filename:
+        plt.savefig(filename, dpi=300, bbox_inches='tight')
+        print(f"Policy visualization saved as {filename}")
+        plt.close()  # Free memory
+    else:
+        plt.show()
 
-def visualize_utilities(grid, utilities):
+def visualize_utilities(grid, utilities, filename=None):
     plt.figure(figsize=(12, 10))
     grid_size = grid.get_size()
     
@@ -160,4 +166,10 @@ def visualize_utilities(grid, utilities):
     plt.title('Utility Values Heatmap')
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.show()
+    
+    if filename:
+        plt.savefig(filename, dpi=300, bbox_inches='tight')
+        print(f"Utilities visualization saved as {filename}")
+        plt.close()  # Free memory
+    else:
+        plt.show()

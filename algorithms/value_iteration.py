@@ -1,7 +1,3 @@
-'''
-This module implements the Value Iteration algorithm for solving Markov Decision Processes
-'''
-
 from wumpus_world_grids import reverse
 
 class ValueIteration:
